@@ -320,10 +320,19 @@ h3{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.2}
 .fim h2 em{font-style:normal;color:var(--verde)}
 .fim .lede{margin:1.2rem auto 2rem}
 
-.rodape{border-top:1px solid var(--linha);padding-block:2.2rem;background:rgba(14,48,51,.85)}
+.rodape{border-top:1px solid var(--linha);padding-block:2.2rem 5.2rem;background:rgba(14,48,51,.85)}
 .rodape .env{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
 .rodape img{height:34px;width:auto;opacity:.8}
 .rodape p{font-size:.8rem;color:var(--cinza-fraco)}
+.rodape-dados{display:grid;gap:.28rem;text-align:right}
+.rodape-dados p{margin:0;line-height:1.45}
+.rodape-dados strong{font-weight:500;color:var(--cinza)}
+.rodape-dados a{
+  color:var(--cinza-fraco);text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:var(--linha);transition:color .2s;
+}
+.rodape-dados a:hover,.rodape-dados a:focus-visible{color:var(--verde)}
+@media(max-width:760px){.rodape-dados{text-align:center;justify-items:center}}
 
 .flutua{
   position:fixed;right:18px;bottom:18px;z-index:90;width:56px;height:56px;border-radius:50%;background:var(--zap);
@@ -683,7 +692,12 @@ h3{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.2}
 <footer class="rodape">
   <div class="env">
     <img src="img/logo-ideal.webp" alt="Ideal Conecta" width="420" height="96" loading="lazy">
-    <p>Ideal Conecta · Soluções Tecnológicas — Tech Provider Meta — 2026</p>
+    <div class="rodape-dados">
+      <p><strong>Ideal Conecta — Soluções Tecnológicas LTDA</strong></p>
+      <p>CNPJ 47.054.284/0001-62 · Belo Horizonte/MG · Tech Provider Meta</p>
+      <p><a href="mailto:comercial@idealconnecta.com.br">comercial@idealconnecta.com.br</a></p>
+      <p><a href="/privacidade.html">Política de Privacidade</a> · © 2026</p>
+    </div>
   </div>
 </footer>
 

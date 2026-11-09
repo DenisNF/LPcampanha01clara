@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Política de Privacidade — Ideal Conecta</title>
+<meta name="description" content="Como a Ideal Conecta trata os dados de quem visita suas páginas: cookies, Pixel da Meta, Google Analytics e seus direitos pela LGPD.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#113a3e">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --fundo:#113a3e;--superficie:rgba(23,68,72,.5);--linha:#2e6d6d;
+  --branco:#ffffff;--cinza:#b9c4ce;--cinza-fraco:#8ea0b0;--verde:#5fe3b4;
+  --display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --corpo:"Outfit",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--fundo);color:var(--branco);font-family:var(--corpo);font-weight:300;
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 50% at 80% 0%,rgba(62,178,137,.13),transparent 62%),
+    linear-gradient(170deg,#1b5457 0%,#154447 48%,#0f3337 100%);
+}
+.env{max-width:780px;margin-inline:auto;padding-inline:clamp(20px,5vw,40px)}
+
+header{border-bottom:1px solid var(--linha);padding-block:18px}
+header .env{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header img{height:38px;width:auto;opacity:.9;display:block}
+header a{
+  color:var(--cinza);text-decoration:none;font-size:.85rem;
+  border:1px solid var(--linha);border-radius:999px;padding:.45rem 1rem;transition:border-color .25s,color .25s;
+}
+header a:hover,header a:focus-visible{border-color:var(--verde);color:var(--verde)}
+
+main{padding-block:clamp(40px,6vw,72px) clamp(56px,8vw,96px)}
+
+h1{
+  font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,4.4vw,2.7rem);
+  line-height:1.08;letter-spacing:-.022em;margin-bottom:.6rem;text-wrap:balance;
+}
+.atualizada{color:var(--cinza-fraco);font-size:.88rem;margin-bottom:2.6rem}
+
+h2{
+  font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2vw,1.4rem);
+  line-height:1.2;letter-spacing:-.015em;margin:2.6rem 0 .8rem;
+}
+h2:first-of-type{margin-top:0}
+
+p{color:var(--cinza);margin-bottom:1rem}
+p:last-child{margin-bottom:0}
+strong{color:var(--branco);font-weight:500}
+a{color:var(--verde);text-decoration:underline;text-underline-offset:3px}
+code{
+  font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;
+  background:rgba(95,227,180,.1);border:1px solid rgba(95,227,180,.2);
+  border-radius:5px;padding:.08em .4em;color:#c4fae5;
+}
+a:hover{text-decoration-thickness:2px}
+
+ul{list-style:none;display:grid;gap:.7rem;margin-bottom:1.2rem}
+li{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start;color:var(--cinza)}
+li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--verde);margin-top:.62rem}
+
+.caixa{
+  background:var(--superficie);border:1px solid var(--linha);border-radius:18px;
+  padding:clamp(20px,3vw,28px);margin:1.4rem 0;
+}
+.caixa h3{
+  font-family:var(--display);font-weight:600;font-size:1.02rem;margin-bottom:.45rem;color:var(--branco);
+}
+.caixa p{font-size:.94rem;margin-bottom:.5rem}
+.caixa p:last-child{margin-bottom:0}
+.caixa dl{display:grid;gap:.4rem;font-size:.92rem;margin-top:.7rem}
+.caixa dt{color:var(--cinza-fraco);font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+.caixa dd{color:var(--cinza)}
+
+footer{border-top:1px solid var(--linha);padding-block:2rem;margin-top:clamp(40px,6vw,64px)}
+footer p{font-size:.82rem;color:var(--cinza-fraco);margin:0 0 .25rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="env">
+    <img src="img/logo-ideal-branco.svg" alt="Ideal Conecta" width="680" height="160">
+    <a href="/">Voltar ao site</a>
+  </div>
+</header>
+
+<main>
+  <div class="env">
+
+    <h1>Política de Privacidade</h1>
+    <p class="atualizada">Atualizada em 9 de novembro de 2026.</p>
+
+    <p>Esta política explica quais dados a Ideal Conecta coleta nas suas páginas de internet,
+    por que coleta, com quem compartilha e o que você pode exigir a respeito. Ela vale para
+    <strong>lp.ideal.ia.br</strong> e para as páginas abaixo desse endereço.</p>
+
+    <h2>Quem trata os seus dados</h2>
+
+    <div class="caixa">
+      <dl>
+        <dt>Controlador</dt>
+        <dd>Ideal Conecta — Soluções Tecnológicas LTDA</dd>
+        <dt>CNPJ</dt>
+        <dd>47.054.284/0001-62</dd>
+        <dt>Onde fica</dt>
+        <dd>Belo Horizonte / MG — Brasil</dd>
+        <dt>Contato para privacidade</dt>
+        <dd><a href="mailto:comercial@idealconnecta.com.br">comercial@idealconnecta.com.br</a></dd>
+      </dl>
+    </div>
+
+    <h2>O que estas páginas coletam</h2>
+
+    <p>Estas páginas <strong>não têm formulário e não pedem cadastro</strong>. Você não
+    digita nome, e-mail nem telefone em lugar nenhum delas.</p>
+
+    <p>O que é coletado é o comportamento de navegação, de forma automática, por duas
+    ferramentas de medição:</p>
+
+    <div class="caixa">
+      <h3>Google Analytics 4</h3>
+      <p>Mede quantas pessoas visitam a página, de onde vieram, quanto tempo ficam e em
+      quais botões clicam. Registra endereço de IP, tipo de aparelho, navegador, idioma e
+      região aproximada.</p>
+      <p>Fornecido por <strong>Google LLC</strong>. Política:
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+    </div>
+
+    <div class="caixa">
+      <h3>Pixel da Meta</h3>
+      <p>Registra a visita e o clique no botão de WhatsApp, e permite medir o resultado dos
+      anúncios veiculados no Facebook e no Instagram.</p>
+      <p>Fornecido por <strong>Meta Platforms, Inc.</strong> Política:
+      <a href="https://www.facebook.com/privacy/policy" target="_blank" rel="noopener">facebook.com/privacy/policy</a></p>
+    </div>
+
+    <p>As duas ferramentas gravam <strong>cookies</strong> no seu navegador — pequenos
+    arquivos que permitem reconhecer que se trata da mesma visita.</p>
+
+    <h2>Por que coletamos</h2>
+
+    <ul>
+      <li>Entender se as páginas estão sendo úteis e corrigir o que não funciona</li>
+      <li>Medir o resultado dos anúncios e não gastar com o que não traz ninguém</li>
+      <li>Saber por qual caminho a pessoa chegou até nós</li>
+    </ul>
+
+    <p>A base legal é o <strong>legítimo interesse</strong> em medir e aperfeiçoar a própria
+    comunicação, previsto no artigo 7º, inciso IX, da Lei Geral de Proteção de Dados
+    (Lei 13.709/2018). Nenhum desses dados é usado para tomar decisão automatizada a seu
+    respeito.</p>
+
+    <h2>Quando você clica no WhatsApp</h2>
+
+    <p>O botão desta página abre uma conversa no WhatsApp com uma mensagem já escrita.
+    Essa mensagem contém um <strong>código de origem</strong> — uma sequência curta, como
+    <code>LP02-GADS-BLOQUEIO</code> — que nos diz por qual anúncio você chegou. Ele não
+    identifica você: identifica o anúncio.</p>
+
+    <p>A partir do momento em que a conversa abre, o tratamento passa a ser o do WhatsApp,
+    da Meta Platforms, somado ao nosso atendimento. Guardamos o conteúdo da conversa pelo
+    tempo necessário para atender você e para cumprir obrigações legais.</p>
+
+    <h2>Com quem compartilhamos</h2>
+
+    <p>Com o Google e com a Meta, nos termos acima, porque são eles que fornecem as
+    ferramentas de medição. <strong>Não vendemos dados, não cedemos cadastro e não
+    compartilhamos a sua navegação com nenhum outro terceiro.</strong></p>
+
+    <p>Essas empresas são estrangeiras, então os dados podem ser processados fora do Brasil.
+    A transferência internacional é feita nos termos dos artigos 33 e seguintes da LGPD.</p>
+
+    <h2>Seus direitos</h2>
+
+    <p>A LGPD garante a você, a qualquer momento e sem custo:</p>
+
+    <ul>
+      <li>Saber se tratamos dados a seu respeito e acessar esses dados</li>
+      <li>Corrigir dado incompleto, desatualizado ou errado</li>
+      <li>Pedir a eliminação dos dados tratados com base no legítimo interesse</li>
+      <li>Saber com quem compartilhamos</li>
+      <li>Opor-se a um tratamento que você considere irregular</li>
+    </ul>
+
+    <p>Para exercer qualquer um deles, escreva para
+    <a href="mailto:comercial@idealconnecta.com.br">comercial@idealconnecta.com.br</a>.
+    Respondemos no prazo da lei.</p>
+
+    <h2>Como desligar a medição você mesmo</h2>
+
+    <p>Você não depende de nós para isso:</p>
+
+    <ul>
+      <li>Apague ou bloqueie cookies nas configurações do seu navegador</li>
+      <li>Use o complemento oficial do Google para desativar o Analytics:
+        <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a></li>
+      <li>Ajuste as preferências de anúncio na sua conta da Meta, em Configurações → Anúncios</li>
+    </ul>
+
+    <p>Bloquear cookies não impede você de usar a página nem de falar com a gente.</p>
+
+    <h2>Crianças e adolescentes</h2>
+
+    <p>Estas páginas tratam de uma ferramenta de trabalho e não são dirigidas a menores de
+    18 anos. Não coletamos dados de crianças e adolescentes de forma consciente.</p>
+
+    <h2>Mudanças nesta política</h2>
+
+    <p>Se a forma de tratar os dados mudar, esta página muda junto, e a data no topo é
+    atualizada. Vale sempre a versão publicada aqui.</p>
+
+  </div>
+</main>
+
+<footer>
+  <div class="env">
+    <p><strong>Ideal Conecta — Soluções Tecnológicas LTDA</strong></p>
+    <p>CNPJ 47.054.284/0001-62 · Belo Horizonte/MG · comercial@idealconnecta.com.br</p>
+    <p>© 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
