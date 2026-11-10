@@ -710,10 +710,37 @@ h3{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.2}
    Plataforma: META | GADS | LKDN.  A pagina NUNCA afirma plataforma;
    quem informa e a URL do anuncio: lp.ideal.ia.br/whatsapp-oficial/?o=LP02-GADS-BLOQUEIO
    Sem parametro na URL: LP02-DIRETO (nao afirma canal nenhum). */
-const ORIGEM = (new URLSearchParams(location.search).get("o") || "LP02-DIRETO")
+const PARAMS = new URLSearchParams(location.search);
+
+const ORIGEM = (PARAMS.get("o") || "LP02-DIRETO")
   .toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24) || "LP02-DIRETO";
+
+/* FRASE DE ORIGEM (m=) — o que o CLIENTE le na mensagem. Decisao de 10/11:
+   o codigo nao aparece mais para o cliente. Ele continua indo, invisivel,
+   para o Pixel e o Analytics pelo o= acima; aqui vai portugues.
+
+   Escreva a frase JA COM A PREPOSICAO, porque ela entra depois de "Vim ":
+      &m=pelo anuncio sobre bloqueio de numero   ->  "Vim pelo anuncio sobre..."
+      &m=pela pagina de WhatsApp Oficial         ->  "Vim pela pagina de..."
+
+   UMA FRASE POR ANUNCIO. Como o codigo sumiu da vista do Gustavo, e a frase
+   que diz de onde a pessoa veio: dois anuncios com a mesma frase ficam
+   indistinguiveis na conversa (no painel ainda se separam pelo o=).
+
+   Sem m= na URL, a mensagem sai sem falar de origem nenhuma.
+   Aceita letra com acento, numero, espaco, ponto, virgula e hifen; o resto
+   e apagado. Isso nao e frescura: o texto vem da URL e entra dentro de uma
+   mensagem que a pessoa envia. */
+const FRASE = (PARAMS.get("m") || "")
+  .replace(/[^\p{L}\p{N} .,-]/gu, "")
+  .replace(/\s+/g, " ")
+  .trim()
+  .slice(0, 60);
+
 const NUMERO   = "553136140064";
-const MENSAGEM = `Vim pelo site [${ORIGEM}] e quero conhecer a plataforma de atendimento no WhatsApp`;
+const MENSAGEM = FRASE
+  ? `Vim ${FRASE} e quero conhecer a plataforma de atendimento no WhatsApp`
+  : `Olá! Quero conhecer a plataforma de atendimento no WhatsApp`;
 const LINK     = `https://wa.me/${NUMERO}?text=${encodeURIComponent(MENSAGEM)}`;
 
 document.querySelectorAll(".zap").forEach(el=>{

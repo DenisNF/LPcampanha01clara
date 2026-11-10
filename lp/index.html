@@ -1085,11 +1085,37 @@ h3{font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.2}
    ====================================================================== */
 /* A origem vem da URL do anúncio: lp.ideal.ia.br/?o=LP01-META-HISTORICO
    Sem parâmetro, cai em LP01-DIRETO. Assim um arquivo só serve todos os anúncios. */
-const ORIGEM = (new URLSearchParams(location.search).get("o") || "LP01-DIRETO")
+const PARAMS = new URLSearchParams(location.search);
+
+const ORIGEM = (PARAMS.get("o") || "LP01-DIRETO")
                  .toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24) || "LP01-DIRETO";
 
+/* FRASE DE ORIGEM (m=) — o que o CLIENTE le na mensagem. Decisao de 10/11:
+   o codigo nao aparece mais para o cliente. Ele continua indo, invisivel,
+   para o Pixel e o Analytics pelo o= acima; aqui vai portugues.
+
+   Escreva a frase JA COM A PREPOSICAO, porque ela entra depois de "Vim ":
+      &m=pelo anuncio sobre bloqueio de numero   ->  "Vim pelo anuncio sobre..."
+      &m=pela pagina de WhatsApp Oficial         ->  "Vim pela pagina de..."
+
+   UMA FRASE POR ANUNCIO. Como o codigo sumiu da vista do Gustavo, e a frase
+   que diz de onde a pessoa veio: dois anuncios com a mesma frase ficam
+   indistinguiveis na conversa (no painel ainda se separam pelo o=).
+
+   Sem m= na URL, a mensagem sai sem falar de origem nenhuma.
+   Aceita letra com acento, numero, espaco, ponto, virgula e hifen; o resto
+   e apagado. Isso nao e frescura: o texto vem da URL e entra dentro de uma
+   mensagem que a pessoa envia. */
+const FRASE = (PARAMS.get("m") || "")
+                 .replace(/[^\p{L}\p{N} .,-]/gu, "")
+                 .replace(/\s+/g, " ")
+                 .trim()
+                 .slice(0, 60);
+
 const NUMERO  = "553136140064";
-const MENSAGEM = `Vim pelo site [${ORIGEM}] e quero saber mais sobre a plataforma`;
+const MENSAGEM = FRASE
+  ? `Vim ${FRASE} e quero saber mais sobre a plataforma`
+  : `Olá! Quero saber mais sobre a plataforma de atendimento no WhatsApp`;
 const LINK = `https://wa.me/${NUMERO}?text=${encodeURIComponent(MENSAGEM)}`;
 
 document.querySelectorAll(".zap").forEach(el=>{
