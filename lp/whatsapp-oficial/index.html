@@ -3,11 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WhatsApp para Empresas com Vários Atendentes | API Oficial | Ideal Conecta</title>
-<meta name="description" content="Plataforma de multiatendimento no WhatsApp com API Oficial da Meta: vários atendentes no mesmo número, transferência entre setores, painel do gestor em tempo real, IA e disparo em massa. Sem taxa de implantação.">
+<title>Multiatendimento WhatsApp com API Oficial | Ideal Conecta</title>
+<meta name="description" content="Vários atendentes no mesmo número de WhatsApp, na API Oficial da Meta. Painel do gestor, histórico de cada conversa e sem taxa de implantação.">
 <meta property="og:title" content="WhatsApp para empresas, com vários atendentes e API Oficial">
 <meta property="og:description" content="Sua equipe atendendo junto num painel só, na API Oficial da Meta. Ideal Conecta, Tech Provider Meta.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://lp.ideal.ia.br/whatsapp-oficial/">
+<meta property="og:site_name" content="Ideal Conecta">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://lp.ideal.ia.br/whatsapp-oficial/img/og-whatsapp-oficial.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vários atendentes no mesmo número de WhatsApp, na API Oficial da Meta — Ideal Conecta">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WhatsApp para empresas, com vários atendentes e API Oficial">
+<meta name="twitter:description" content="Sua equipe atendendo junto num painel só, na API Oficial da Meta. Ideal Conecta, Tech Provider Meta.">
+<meta name="twitter:image" content="https://lp.ideal.ia.br/whatsapp-oficial/img/og-whatsapp-oficial.png">
+<link rel="canonical" href="https://lp.ideal.ia.br/whatsapp-oficial/">
 <meta name="theme-color" content="#113a3e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23113a3e'/%3E%3Cpath d='M16 16h32a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H31l-11 8v-8h-4a7 7 0 0 1-7-7V23a7 7 0 0 1 7-7z' fill='%235fe3b4'/%3E%3C/svg%3E">
 
@@ -379,6 +391,24 @@ h3{font-size:clamp(1.1rem,1.6vw,1.3rem);line-height:1.2}
   html{scroll-behavior:auto}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Ideal Conecta",
+  "legalName": "Ideal Conecta - Soluções Tecnológicas LTDA",
+  "taxID": "47.054.284/0001-62",
+  "email": "comercial@idealconnecta.com.br",
+  "logo": "https://lp.ideal.ia.br/whatsapp-oficial/img/logo-ideal.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Belo Horizonte",
+    "addressRegion": "MG",
+    "addressCountry": "BR"
+  },
+  "areaServed": "BR"
+}
+</script>
 </head>
 <body>
 
@@ -715,6 +745,49 @@ const PARAMS = new URLSearchParams(location.search);
 
 const ORIGEM = (PARAMS.get("o") || "LP02-DIRETO")
   .toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24) || "LP02-DIRETO";
+
+/* ================================================================
+   CAPTURA DE ORIGEM PARA O CRM — 21/12/2026
+   Guarda o gclid e as UTMs da PRIMEIRA visita desta aba e protege
+   contra recarregamento da pagina.
+
+   NAO ENVIA NADA PARA LUGAR NENHUM. O envio depende do endpoint
+   POST /webhooks/crm/leads e da decisao sobre a chave de ingestao.
+   Este bloco so guarda, para que o dado exista quando o envio entrar.
+
+   NAO TOCA em nada que ja funciona: os 4 botoes .zap, o par ?o=/&m=,
+   o evento clique_whatsapp nem o Contact do Pixel seguem iguais.
+
+   Conferir em staging: abrir o console do navegador e digitar __atrib
+   ================================================================ */
+const ATRIB = (function(){
+  const CHAVE  = "ideal_atrib_lp02";
+  const CAMPOS = ["gclid","gbraid","wbraid",
+                  "utm_source","utm_medium","utm_campaign","utm_content","utm_term"];
+  const limpa  = v => (v || "").replace(/[^A-Za-z0-9_.\-|%+:]/g, "").slice(0, 200);
+
+  let guardado = null;
+  try { guardado = JSON.parse(sessionStorage.getItem(CHAVE) || "null"); } catch(e){}
+
+  const daUrl = {};
+  CAMPOS.forEach(c => { const v = limpa(PARAMS.get(c)); if(v) daUrl[c] = v; });
+
+  /* A PRIMEIRA VISITA MANDA. So grava se ainda nao houver nada guardado
+     E a URL trouxer alguma coisa. Assim, recarregar a pagina ou navegar
+     sem parametro nao apaga o gclid que ja foi capturado.
+     sessionStorage morre quando a aba fecha, que e o tempo de vida certo
+     para um identificador de clique. */
+  if(!guardado && Object.keys(daUrl).length){
+    guardado = Object.assign({ occurredAt: new Date().toISOString() }, daUrl);
+    try { sessionStorage.setItem(CHAVE, JSON.stringify(guardado)); } catch(e){}
+  }
+  return guardado || {};
+})();
+
+/* Deixado a vista de proposito: e so o que ja estava na URL, nada secreto.
+   E assim da para conferir a captura sem abrir o codigo. */
+window.__atrib = ATRIB;
+
 
 /* FRASE DE ORIGEM (m=) — o que o CLIENTE le na mensagem. Decisao de 10/11:
    o codigo nao aparece mais para o cliente. Ele continua indo, invisivel,
