@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PABX Virtual — Protótipo LP</title>
+<meta name="claude:search" content="Protótipo de landing page do PABX Virtual em nuvem da Ideal Connecta, com visual de agência B2B de tecnologia: hero com mockup de painel de gestão, comparação central física x nuvem, diagrama de funcionamento, benefícios em grid assimétrico, seção de funcionalidades, linha do tempo de implantação e FAQ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Familjen+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cor-fundo:#ffffff;
+    --cor-fundo-alt:#132d46;
+    --cor-cinza-claro:#f3f6f7;
+    --cor-texto:#132d46;
+    --cor-texto-secundario:#55646f;
+    --cor-texto-claro:#ffffff;
+    --cor-texto-secundario-claro:#c3cdd6;
+    --cor-destaque:#3eb289;
+    --cor-destaque-texto:#1f6b52;
+    --cor-cta:#e3ff36;
+    --cor-preto:#000000;
+    --raio:10px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--cor-texto);font-family:"Outfit",system-ui,sans-serif;line-height:1.55;
+    background-color:#d7eee4;
+  }
+  h1,h2,h3{font-family:"Familjen Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.18;margin:0 0 .5em}
+  p{margin:0 0 1em}
+  a{color:inherit}
+  ul{margin:0;padding:0;list-style:none}
+  img,svg{display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  :focus-visible{outline:3px solid var(--cor-destaque);outline-offset:2px}
+  .skip-link{
+    position:absolute;left:12px;top:-60px;z-index:50;background:var(--cor-fundo-alt);color:#fff;
+    padding:12px 18px;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;
+    transition:top .2s ease;
+  }
+  .skip-link:focus{top:12px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+  /* seções escuras: fundo-alt + texto claro, herdado para os filhos */
+  header.topo,footer,.secao-escura{
+    background:var(--cor-fundo-alt);color:var(--cor-texto-claro);
+    --cor-texto-secundario:var(--cor-texto-secundario-claro);
+    --cor-destaque-texto:var(--cor-destaque);
+  }
+
+  .btn-cta{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--cor-cta);color:var(--cor-preto);font-weight:600;font-size:1rem;
+    padding:15px 26px;border-radius:999px;border:none;text-decoration:none;cursor:pointer;
+    min-height:44px;transition:transform .25s cubic-bezier(.22,.61,.36,1), box-shadow .25s ease;
+  }
+  .btn-cta:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(227,255,54,.28)}
+
+  /* entrada suave dos blocos ao rolar a página */
+  .surge{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+  .surge.in-view{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}}
+
+  /* flutuação sutil dos chips */
+  @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .chip{animation:flutuar 4.6s ease-in-out infinite}
+  .chip:nth-of-type(odd){animation-delay:0s}
+  .chip:nth-of-type(even){animation-delay:1.3s}
+  @media (prefers-reduced-motion:reduce){.chip{animation:none}}
+
+  /* elevação suave em itens interativos, só quando há mouse de verdade */
+  @media (hover:hover){
+    .beneficio-grande,.beneficio-pequeno,.comp-coluna,.fluxo-passo,.timeline-item{
+      transition:transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease;
+    }
+    .beneficio-grande:hover,.beneficio-pequeno:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(19,45,70,.12)}
+    .comp-coluna:hover{transform:translateY(-4px)}
+    .fluxo-passo:hover{transform:translateY(-4px)}
+  }
+
+  .onda{display:block;line-height:0;pointer-events:none}
+  .onda svg{width:100%;height:60px;display:block}
+  .btn-cta svg{width:20px;height:20px;flex:none}
+  .btn-secundario{
+    display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:underline;
+    font-weight:500;align-self:center;
+  }
+
+  header.topo{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.1)}
+  header.topo .wrap{display:flex;align-items:center;justify-content:space-between;padding:14px 24px}
+  .logo{font-family:"Familjen Grotesk",sans-serif;font-weight:700;font-size:1.1rem}
+  .logo span{color:var(--cor-destaque)}
+  .logo-img{height:38px;width:auto;display:block}
+  footer .logo-img{height:32px}
+  .btn-cta.pequeno{padding:10px 18px;font-size:.88rem}
+
+  section{padding:88px 0}
+  section:not(.secao-escura){
+    background-image:
+      radial-gradient(circle 260px at top left, #ffffff, transparent 70%),
+      radial-gradient(circle 260px at top right, #ffffff, transparent 70%),
+      radial-gradient(circle 260px at bottom left, #ffffff, transparent 70%),
+      radial-gradient(circle 260px at bottom right, #ffffff, transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.075 0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:auto,auto,auto,auto,120px 120px;
+  }
+  .etiqueta{display:inline-block;color:var(--cor-destaque-texto);font-weight:600;font-size:.8rem;letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+  .secao-cabecalho{max-width:640px;margin:0 0 44px}
+  .secao-cabecalho.centro{margin-inline:auto;text-align:center}
+  .secao-cabecalho h2{font-size:clamp(1.55rem,3vw,2.15rem)}
+  .secao-cabecalho p{color:var(--cor-texto-secundario)}
+
+  .legenda-mockup{font-size:.78rem;color:var(--cor-texto-secundario);text-align:center;margin:10px 0 0}
+
+  .retrato{
+    position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;
+    background:linear-gradient(165deg,#eef3f4,#dde7ea);
+    border:2px dashed rgba(19,45,70,.22);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .retrato svg{width:64px;height:64px;color:rgba(19,45,70,.28)}
+  .retrato-legenda{font-size:.78rem;color:var(--cor-texto-secundario);text-align:center;margin-top:10px}
+  .hero-ghost{
+    position:absolute;top:-54px;right:-10px;z-index:0;pointer-events:none;user-select:none;
+    font-family:"Familjen Grotesk",sans-serif;font-weight:700;text-transform:uppercase;
+    font-size:7rem;line-height:1;letter-spacing:.02em;color:rgba(19,45,70,.06);
+  }
+  .retrato-hero{position:relative;z-index:1;transform:rotate(-2deg);box-shadow:0 26px 54px rgba(19,45,70,.18)}
+  @media (max-width:700px){.hero-ghost{display:none}}
+  .retrato.tem-imagem{border:none;background:#0a1c2e}
+  #cta-final-sec{position:relative;overflow:hidden}
+  #cta-final-sec::before{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:url('assets/cta-final-bg.jpg') 0% center/cover no-repeat;
+  }
+  #cta-final-sec::after{
+    content:"";position:absolute;inset:0;z-index:0;
+    background:linear-gradient(100deg, rgba(10,20,34,.88) 0%, rgba(10,20,34,.72) 42%, rgba(10,20,34,.42) 72%, rgba(10,20,34,.2) 100%);
+  }
+  #cta-final-sec .wrap{position:relative;z-index:1}
+  .retrato.tem-imagem img{width:100%;height:100%;object-fit:cover;display:block;animation:zoom-suave 16s ease-in-out infinite alternate}
+  @keyframes zoom-suave{0%{transform:scale(1)}100%{transform:scale(1.09)}}
+  @media (prefers-reduced-motion:reduce){.retrato.tem-imagem img{animation:none}}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;overflow:hidden}
+  .hero-video{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover}
+  .hero::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(100deg, rgba(10,20,34,.93) 0%, rgba(10,20,34,.84) 36%, rgba(10,20,34,.58) 66%, rgba(10,20,34,.3) 100%);
+  }
+  .hero .wrap{position:relative;z-index:2;display:grid;gap:52px;align-items:center;padding-top:20px;padding-bottom:20px}
+  @media (min-width:960px){.hero .wrap{grid-template-columns:1fr .95fr}}
+  .hero h1{font-size:clamp(2.1rem,4vw,3rem);max-width:16ch}
+  .hero .apoio{color:var(--cor-texto-secundario);max-width:50ch;font-size:1.05rem}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px}
+  .confianca-mini{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);font-size:.82rem;color:var(--cor-texto-secundario);font-weight:500}
+  .confianca-mini strong{color:#fff}
+
+  .hero-visual{position:relative}
+  .mockup-painel{
+    background:var(--cor-fundo-alt);border-radius:var(--raio);overflow:hidden;
+    box-shadow:0 20px 50px rgba(19,45,70,.18);
+  }
+  .mockup-barra{display:flex;align-items:center;gap:8px;padding:14px 18px;background:rgba(255,255,255,.06)}
+  .mockup-barra i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25);display:block}
+  .mockup-barra strong{margin-left:8px;color:#fff;font-size:.78rem;font-weight:500;opacity:.85}
+  .mockup-corpo{padding:18px}
+  .mockup-linha{
+    display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:8px;
+    background:rgba(255,255,255,.05);margin-bottom:8px;color:#fff;font-size:.88rem;
+  }
+  .ponto{width:9px;height:9px;border-radius:50%;background:var(--cor-destaque);flex:none}
+  .ponto.ocupado{background:var(--cor-cta)}
+  .mockup-linha .tag{margin-left:auto;font-size:.72rem;padding:3px 9px;border-radius:999px;background:rgba(227,255,54,.18);color:var(--cor-cta)}
+  .mockup-linha .tag.livre{background:rgba(62,178,137,.2);color:#9fe3c6}
+  .mockup-onda{display:flex;align-items:flex-end;gap:3px;height:34px;margin:14px 2px 2px}
+  .mockup-onda i{width:4px;border-radius:2px;background:var(--cor-destaque);opacity:.7;display:block}
+
+  .chip{
+    position:absolute;display:flex;align-items:center;gap:8px;background:#fff;color:var(--cor-texto);
+    padding:10px 14px;border-radius:999px;font-size:.8rem;font-weight:500;
+    box-shadow:0 10px 24px rgba(19,45,70,.14);
+  }
+  .chip svg{width:16px;height:16px;color:var(--cor-destaque-texto);flex:none}
+  .chip-a{top:-18px;right:18px}
+  .chip-b{bottom:-16px;left:-14px}
+  @media (max-width:700px){.chip{display:none}}
+
+  /* ===== PROBLEMA ===== */
+  .comparativo{display:grid;gap:0;align-items:stretch;position:relative;margin-top:8px}
+  @media (min-width:860px){.comparativo{grid-template-columns:1fr auto 1fr}}
+  .comp-coluna{padding:32px;border-radius:var(--raio)}
+  .comp-tradicional{background:var(--cor-cinza-claro)}
+  .comp-nuvem{background:var(--cor-fundo-alt);color:#fff;--cor-texto-secundario:var(--cor-texto-secundario-claro)}
+  .comp-rotulo{display:block;font-family:"Familjen Grotesk",sans-serif;font-weight:700;margin-bottom:16px;font-size:1.05rem}
+  .comp-coluna li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:.94rem}
+  .comp-coluna li svg{width:18px;height:18px;flex:none;margin-top:2px}
+  .comp-tradicional li svg{color:#9aa7ae}
+  .comp-nuvem li svg{color:var(--cor-destaque)}
+  .comp-divisor{
+    display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
+    background:var(--cor-fundo);color:var(--cor-texto-secundario);font-weight:700;font-size:.78rem;
+    box-shadow:0 0 0 6px var(--cor-fundo);justify-self:center;align-self:center;margin:-23px auto;z-index:1;
+  }
+  @media (max-width:859px){.comp-coluna{margin-bottom:8px}.comp-divisor{margin:8px auto}}
+
+  /* ===== SOLUÇÃO (fluxo) ===== */
+  .fluxo{
+    display:flex;flex-direction:column;gap:22px;align-items:stretch;
+    background:var(--cor-destaque);border-radius:28px;padding:34px 28px;
+    box-shadow:0 24px 48px rgba(19,45,70,.3);position:relative;z-index:5;
+    margin:44px 0 -171px;
+  }
+  @media (min-width:860px){.fluxo{flex-direction:row;align-items:center}}
+  @media (max-width:760px){.fluxo{margin:32px 8px -86px;padding:26px 18px;border-radius:20px}}
+  .fluxo-passo{flex:1;background:none;border:none;padding:6px;text-align:center}
+  .fluxo-passo .fluxo-icone{
+    width:52px;height:52px;border-radius:50%;background:#fff;color:var(--cor-fundo-alt);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 12px;
+  }
+  .fluxo-passo span{font-weight:600;font-size:.88rem;display:block;color:var(--cor-fundo-alt)}
+  .fluxo-icone svg{width:28px;height:28px}
+  .fluxo-seta{display:flex;align-items:center;justify-content:center;color:#fff;flex:none;opacity:.85}
+  .fluxo-seta svg{width:22px;height:22px}
+  @media (max-width:859px){.fluxo-seta svg{transform:rotate(90deg)}}
+
+  /* ===== BENEFÍCIOS (bento) ===== */
+  #beneficios{padding-top:168px}
+  .beneficios-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+  .beneficio-grande,.beneficio-pequeno{border-radius:var(--raio);padding:28px}
+  .beneficio-grande{grid-column:span 3;background:var(--cor-fundo-alt);color:#fff;--cor-texto-secundario:var(--cor-texto-secundario-claro)}
+  .beneficio-pequeno{grid-column:span 2;background:var(--cor-cinza-claro)}
+  .beneficio-grande .ico,.beneficio-pequeno .ico{
+    width:40px;height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .beneficio-grande .ico{background:rgba(255,255,255,.12);color:var(--cor-destaque)}
+  .beneficio-pequeno .ico{background:rgba(62,178,137,.15);color:var(--cor-destaque-texto)}
+  .beneficio-grande h3{font-size:1.2rem}
+  .beneficio-pequeno h3{font-size:1rem}
+  .beneficio-grande p,.beneficio-pequeno p{color:var(--cor-texto-secundario);font-size:.92rem;margin:0}
+  @media (max-width:760px){.beneficios-grid{grid-template-columns:1fr}.beneficio-grande,.beneficio-pequeno{grid-column:auto}}
+
+  /* ===== PLANOS ===== */
+  .planos-grid{display:grid;gap:24px;margin-top:8px}
+  @media (min-width:760px){.planos-grid{grid-template-columns:1.1fr .9fr}}
+  .plano-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--raio);padding:32px}
+  .plano-card.destaque{background:rgba(255,255,255,.1);border-color:var(--cor-destaque)}
+  .plano-card .preco{font-family:"Familjen Grotesk",sans-serif;font-size:2.3rem;font-weight:700;color:#fff;margin-top:6px}
+  .plano-card .preco small{font-family:"Outfit",sans-serif;font-size:.95rem;font-weight:400;color:var(--cor-texto-secundario-claro)}
+  .plano-card ul{margin-top:16px;display:grid;gap:8px}
+  .plano-card li{display:flex;gap:8px;font-size:.9rem;color:var(--cor-texto-secundario-claro)}
+  .plano-card li svg{width:16px;height:16px;color:var(--cor-destaque);flex:none;margin-top:2px}
+  .planos-nota{margin-top:22px;font-size:.85rem;color:var(--cor-texto-secundario-claro);max-width:62ch}
+  .planos-cta{margin-top:26px;text-align:center}
+
+  /* ===== FUNCIONALIDADES ===== */
+  #funcionalidades{background-color:var(--cor-cinza-claro)}
+  .func-grid{display:grid;gap:44px;align-items:center}
+  @media (min-width:900px){.func-grid{grid-template-columns:.9fr 1.1fr}}
+  .func-lista li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-bottom:1px solid rgba(19,45,70,.08);font-size:.95rem}
+  .func-lista li:last-child{border-bottom:none}
+  .func-lista li svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--cor-destaque-texto)}
+  .mockup-relatorio{background:var(--cor-fundo-alt);border-radius:var(--raio);padding:20px;box-shadow:0 20px 50px rgba(19,45,70,.14)}
+  .mockup-grafico{display:flex;align-items:flex-end;gap:10px;height:110px;padding:16px 6px}
+  .mockup-grafico .barra{flex:1;border-radius:4px 4px 0 0;background:linear-gradient(180deg,var(--cor-destaque),rgba(62,178,137,.35))}
+  .mockup-mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 6px 8px;color:#fff}
+  .mockup-mini-stats div{background:rgba(255,255,255,.06);border-radius:8px;padding:12px}
+  .mockup-mini-stats strong{display:block;font-size:.88rem;margin-bottom:2px}
+  .mockup-mini-stats span{font-size:.76rem;color:var(--cor-texto-secundario-claro)}
+
+  /* ===== COMO FUNCIONA (timeline) ===== */
+  .timeline{display:flex;flex-direction:column;gap:30px;counter-reset:passo;margin-top:16px}
+  @media (min-width:860px){.timeline{flex-direction:row}}
+  .timeline-item{flex:1;position:relative;padding-left:52px}
+  @media (min-width:860px){.timeline-item{padding-left:0;padding-top:52px;text-align:left}}
+  .timeline-num{
+    counter-increment:passo;width:38px;height:38px;border-radius:50%;
+    background:var(--cor-destaque);color:#0e2135;font-weight:700;display:flex;align-items:center;justify-content:center;
+    position:absolute;left:0;top:0;
+  }
+  .timeline-num::before{content:counter(passo)}
+  @media (min-width:860px){.timeline-num{left:0;top:0}}
+  .timeline-item h3{font-size:1.02rem;margin-bottom:4px}
+  .timeline-item p{color:var(--cor-texto-secundario-claro);font-size:.9rem;margin:0}
+
+  /* ===== CONFIANÇA ===== */
+  #confianca{background:#0a1f33}
+  .confianca-grid{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
+  .confianca-stats{display:flex;gap:36px;flex-wrap:wrap}
+  .confianca-stats strong{display:block;font-family:"Familjen Grotesk",sans-serif;font-size:2.1rem;color:var(--cor-destaque)}
+  .confianca-stats span{font-size:.82rem;color:var(--cor-texto-secundario-claro)}
+  .confianca-texto{max-width:46ch;color:var(--cor-texto-secundario-claro)}
+
+  /* ===== CTA FINAL ===== */
+  .cta-final-grid{display:grid;gap:44px;align-items:center}
+  @media (min-width:900px){.cta-final-grid{grid-template-columns:1.05fr .95fr}}
+  .cta-final-texto h2{font-size:clamp(1.6rem,3vw,2.1rem);max-width:18ch}
+  .cta-final-texto p{color:var(--cor-texto-secundario-claro);margin-bottom:28px;max-width:46ch}
+
+  /* ===== FAQ ===== */
+  #faq{background:var(--cor-fundo)!important}
+  .faq-item{border-bottom:1px solid rgba(19,45,70,.12)}
+  .faq-pergunta{
+    width:100%;text-align:left;background:none;border:none;color:var(--cor-texto);
+    font-family:"Familjen Grotesk",sans-serif;font-size:1rem;font-weight:600;
+    padding:20px 4px 20px 16px;display:flex;justify-content:space-between;align-items:center;gap:16px;cursor:pointer;
+    transition:background-color .2s ease, box-shadow .2s ease;
+  }
+  @media (hover:hover){
+    .faq-pergunta:hover{background:rgba(62,178,137,.1);box-shadow:inset 4px 0 0 var(--cor-destaque)}
+  }
+  .faq-pergunta .sinal{flex:none;width:20px;height:20px;transition:transform .2s ease;color:var(--cor-destaque-texto)}
+  .faq-pergunta[aria-expanded="true"] .sinal{transform:rotate(45deg)}
+  .faq-resposta{max-height:0;overflow:hidden;transition:max-height .25s ease}
+  .faq-resposta p{color:var(--cor-texto-secundario);padding:0 4px 20px;max-width:65ch;margin:0}
+
+  /* ===== FOOTER ===== */
+  footer{padding:40px 0;font-size:.85rem;color:var(--cor-texto-secundario-claro)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+  footer .logo{color:#fff}
+
+  /* ===== BOTÃO FLUTUANTE ===== */
+  .flutuante{
+    position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:50%;
+    background:var(--cor-destaque);color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(19,45,70,.3);text-decoration:none;
+  }
+  .flutuante svg{width:26px;height:26px}
+
+  .faixa-protótipo{background:var(--cor-cinza-claro);color:var(--cor-texto-secundario);text-align:center;font-size:.78rem;padding:7px 16px}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
+<div class="faixa-protótipo">Protótipo de layout — seções e textos ilustrativos, nenhum dado de navegação é coletado</div>
+
+<header class="topo">
+  <div class="wrap">
+    <img class="logo-img" src="assets/logo-ideal-branco.svg" alt="Ideal Connecta">
+    <a class="btn-cta pequeno" id="cta-topo" href="#" aria-label="Falar no WhatsApp sobre o PABX Virtual">Falar com a gente</a>
+  </div>
+</header>
+
+<main id="conteudo-principal">
+
+  <!-- 1. HERO -->
+  <section class="hero secao-escura">
+    <video class="hero-video" id="hero-video" poster="assets/pabx-hero.jpg" autoplay muted loop playsinline aria-hidden="true">
+      <source src="assets/pabx-hero.mp4" type="video/mp4">
+    </video>
+    <div class="wrap">
+      <div>
+        <span class="etiqueta">PABX Virtual · Ideal Connecta</span>
+        <h1>Modernize a comunicação da sua empresa com um PABX Virtual</h1>
+        <p class="apoio">Tenha uma central telefônica completa na nuvem, com ramais, chamadas, gravações e gestão centralizada. Sua equipe atende de qualquer lugar, sem depender de uma estrutura física complexa.</p>
+        <div class="hero-ctas">
+          <a class="btn-cta" id="cta-hero" href="#" aria-label="Falar no WhatsApp sobre o PABX Virtual">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.6-6.7L20 4l-1 3.6A8 8 0 0 1 20 12Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            Quero conhecer o PABX Virtual
+          </a>
+          <a class="btn-secundario" href="#funcionalidades">Ver funcionalidades</a>
+        </div>
+        <div class="confianca-mini">
+          <span>Suporte dedicado</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMA -->
+  <section id="problema">
+    <div class="wrap">
+      <div class="secao-cabecalho">
+        <span class="etiqueta">O problema</span>
+        <h2>Sua empresa não precisa ficar presa a uma central telefônica física</h2>
+      </div>
+      <div class="comparativo">
+        <div class="comp-coluna comp-tradicional">
+          <span class="comp-rotulo">Central física tradicional</span>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Depende de equipamentos e infraestrutura local</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Custos recorrentes de manutenção</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Difícil expandir ou reduzir ramais</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Limita o trabalho remoto da equipe</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Gestão descentralizada da comunicação</li>
+          </ul>
+        </div>
+        <div class="comp-divisor">VS</div>
+        <div class="comp-coluna comp-nuvem">
+          <span class="comp-rotulo">PABX Virtual — Ideal Connecta</span>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Sem equipamento fixo obrigatório</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Manutenção por conta da Ideal Connecta</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Ramal ajustável conforme a necessidade</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Equipe atende de qualquer lugar</li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Gestão centralizada em um só painel</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SOLUÇÃO -->
+  <section id="solucao" class="secao-escura">
+    <div class="wrap">
+      <div class="secao-cabecalho">
+        <span class="etiqueta">A solução</span>
+        <h2>Toda a comunicação da sua empresa em uma estrutura muito mais flexível</h2>
+        <p>O PABX Virtual funciona na nuvem: os ramais ficam centralizados num painel só, e cada pessoa do time usa o seu em dispositivos compatíveis, conforme a configuração contratada.</p>
+      </div>
+      <div class="fluxo">
+        <div class="fluxo-passo">
+          <div class="fluxo-icone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 18a4 4 0 0 1-1-7.9A5.5 5.5 0 0 1 16.5 8a4.5 4.5 0 0 1-.9 9H7Z" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <span>Central na nuvem</span>
+        </div>
+        <div class="fluxo-seta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="fluxo-passo">
+          <div class="fluxo-icone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <span>Gestão dos ramais</span>
+        </div>
+        <div class="fluxo-seta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="fluxo-passo fluxo-dispositivos">
+          <div class="fluxo-icone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <span>Computador · Celular · Telefone IP</span>
+        </div>
+        <div class="fluxo-seta"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="fluxo-passo">
+          <div class="fluxo-icone"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="9" cy="8" r="3.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="9" r="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3.5 3-5.5 6-5.5s5.4 2 6 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <span>Equipe e departamentos</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BENEFÍCIOS -->
+  <section id="beneficios">
+    <div class="wrap">
+      <div class="secao-cabecalho centro">
+        <span class="etiqueta">Benefícios</span>
+        <h2>Tudo o que sua empresa precisa para se comunicar melhor</h2>
+      </div>
+      <div class="beneficios-grid">
+        <div class="beneficio-grande">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="22" height="22"><path d="M3 12h4l3 8 4-16 3 8h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Economia operacional</h3>
+          <p>Reduza a dependência de infraestrutura física e os custos de manutenção da central telefônica.</p>
+        </div>
+        <div class="beneficio-grande">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="22" height="22"><rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 9h16M9 9v11" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Gestão centralizada</h3>
+          <p>Administre ramais, chamadas, gravações e relatórios em um ambiente unificado.</p>
+        </div>
+        <div class="beneficio-pequeno">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20"><path d="M4 7h16M4 12h10M4 17h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>Flexibilidade</h3>
+          <p>Ajuste a quantidade de ramais conforme a necessidade da empresa.</p>
+        </div>
+        <div class="beneficio-pequeno">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20"><rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/></svg></div>
+          <h3>Mobilidade</h3>
+          <p>A equipe usa os ramais em diferentes dispositivos e locais.</p>
+        </div>
+        <div class="beneficio-pequeno">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Segurança</h3>
+          <p>Gravação, monitoramento e controles de acesso para manter a operação segura.</p>
+        </div>
+        <div class="beneficio-pequeno">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20"><path d="M13 2 4 14h7l-1 8 10-13h-7l0-7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <h3>Instalação simplificada</h3>
+          <p>Modernize a telefonia sem depender de uma estrutura tradicional complexa.</p>
+        </div>
+        <div class="beneficio-pequeno">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+          <h3>URA inteligente</h3>
+          <p>Direcione cada chamada para o departamento e atendente certos.</p>
+        </div>
+        <div class="beneficio-pequeno">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="20" height="20"><path d="M4 4h16v12H7l-3 3V4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+          <h3>Suporte dedicado</h3>
+          <p>Acompanhamento da Ideal Connecta ao longo de toda a operação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FUNCIONALIDADES -->
+  <section id="funcionalidades">
+    <div class="wrap">
+      <div class="secao-cabecalho">
+        <span class="etiqueta">Funcionalidades</span>
+        <h2>Mais controle sobre cada ligação</h2>
+      </div>
+      <div class="func-grid">
+        <ul class="func-lista">
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Ramais virtuais</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Chamadas internas e externas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> URA e direcionamento de chamadas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Gravação de ligações</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Relatórios e acompanhamento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Gestão de usuários e ramais</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Uso em dispositivos compatíveis</li>
+          <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12l4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Portabilidade numérica, quando disponível na contratação</li>
+        </ul>
+        <div>
+          <div class="mockup-relatorio">
+            <div class="mockup-barra"><i></i><i></i><i></i><strong>Relatórios — volume de chamadas</strong></div>
+            <div class="mockup-grafico" aria-hidden="true">
+              <div class="barra" style="height:35%"></div><div class="barra" style="height:55%"></div>
+              <div class="barra" style="height:40%"></div><div class="barra" style="height:70%"></div>
+              <div class="barra" style="height:50%"></div><div class="barra" style="height:85%"></div>
+              <div class="barra" style="height:60%"></div>
+            </div>
+            <div class="mockup-mini-stats">
+              <div><strong>URA</strong><span>Direciona automaticamente</span></div>
+              <div><strong>Gravação</strong><span>Registra as ligações</span></div>
+            </div>
+          </div>
+          <p class="legenda-mockup">Representação ilustrativa de relatórios e gestão — não é uma captura real do sistema.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMO FUNCIONA -->
+  <section id="como-funciona" class="secao-escura">
+    <div class="wrap">
+      <div class="secao-cabecalho">
+        <span class="etiqueta">Como funciona na prática</span>
+        <h2>Uma estrutura simples de implementar e fácil de administrar</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item"><div class="timeline-num"></div>
+          <h3>Entenda a necessidade da sua empresa</h3>
+          <p>A estrutura é definida conforme os departamentos, usuários e necessidades de comunicação.</p>
+        </div>
+        <div class="timeline-item"><div class="timeline-num"></div>
+          <h3>Configure sua solução</h3>
+          <p>Os ramais e recursos são organizados para a operação da empresa.</p>
+        </div>
+        <div class="timeline-item"><div class="timeline-num"></div>
+          <h3>Comece a utilizar</h3>
+          <p>Sua equipe passa a utilizar a telefonia pela estrutura virtual contratada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. IDEAL CONNECTA / CONFIANÇA -->
+  <section id="confianca" class="secao-escura">
+    <div class="wrap">
+      <div class="confianca-grid">
+        <div class="confianca-stats">
+          <div><strong>20 anos</strong><span>de mercado</span></div>
+          <div><strong>Brasil inteiro</strong><span>entrega do PABX Virtual em todo o território nacional</span></div>
+        </div>
+        <p class="confianca-texto">A Ideal Connecta é uma empresa brasileira de tecnologia, especializada em soluções de comunicação empresarial — é essa experiência que sustenta o PABX Virtual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. CTA FINAL -->
+  <section id="cta-final-sec" class="secao-escura">
+    <div class="wrap">
+      <div class="cta-final-grid">
+        <div class="cta-final-texto">
+          <h2>Leve a comunicação da sua empresa para a nuvem</h2>
+          <p>Conheça o PABX Virtual da Ideal Connecta e descubra uma forma mais flexível de gerenciar as chamadas e os ramais da sua empresa.</p>
+          <a class="btn-cta" id="cta-final" href="#" aria-label="Falar no WhatsApp sobre o PABX Virtual">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.6-6.7L20 4l-1 3.6A8 8 0 0 1 20 12Z" stroke="currentColor" stroke-width="1.6"/></svg>
+            Quero conhecer a solução
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap" style="max-width:800px">
+      <div class="secao-cabecalho centro">
+        <span class="etiqueta">Dúvidas comuns</span>
+        <h2>Perguntas frequentes</h2>
+      </div>
+      <div id="lista-faq">
+        <div class="faq-item">
+          <button class="faq-pergunta" aria-expanded="false">
+            Preciso comprar equipamento?
+            <svg class="sinal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-resposta"><p>Não é obrigatório. Você pode usar o PABX Virtual direto do celular ou computador, ou optar por um aparelho em comodato ou comprado — quem decide é você.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-pergunta" aria-expanded="false">
+            Funciona no celular?
+            <svg class="sinal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-resposta"><p>Sim. O PABX Virtual roda em dispositivos compatíveis — telefone IP, celular, computador ou notebook.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-pergunta" aria-expanded="false">
+            Tem fidelidade?
+            <svg class="sinal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-resposta"><p>Fale com a gente pelo WhatsApp que explicamos as condições certinhas pro seu caso.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-pergunta" aria-expanded="false">
+            Quanto tempo leva a implantação?
+            <svg class="sinal" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <div class="faq-resposta"><p>Depende do tamanho da operação. Fale com a gente para um prazo exato pro seu time.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="logo-img" src="assets/logo-ideal-branco.svg" alt="Ideal Connecta">
+    <span>Ideal Conecta - Soluções Tecnológicas LTDA · CNPJ 47.054.284/0001-62 · Belo Horizonte/MG</span>
+  </div>
+</footer>
+
+<a class="flutuante" id="cta-flutuante" href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.6-6.7L20 4l-1 3.6A8 8 0 0 1 20 12Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 9.8c0 3 2.4 5.4 5.4 5.4.5 0 1-.4 1-1v-.9c0-.3-.2-.6-.5-.7l-1.4-.5c-.3-.1-.6 0-.8.2l-.3.4c-1-.5-1.8-1.3-2.3-2.3l.4-.3c.2-.2.3-.5.2-.8l-.5-1.4c-.1-.3-.4-.5-.7-.5H9c-.6 0-1 .5-1 1Z" fill="currentColor"/></svg>
+</a>
+
+<script>
+  // PLACEHOLDER — número provisório (mesmo da campanha de multiatendimento).
+  // Ajustar aqui se for decidido outro número para o PABX, antes de ir para produção.
+  // Vídeo de fundo do Hero: respeita "reduzir movimento", pausando no primeiro quadro (poster)
+  (function () {
+    const video = document.getElementById("hero-video");
+    if (video && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+  })();
+
+  const WHATSAPP_NUMERO = "553136140064";
+  const MENSAGEM = "Olá! Quero conhecer o PABX Virtual em nuvem";
+  const linkWhats = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(MENSAGEM)}`;
+
+  ["cta-topo", "cta-hero", "cta-final", "cta-flutuante"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute("href", linkWhats);
+  });
+
+  // FAQ em acordeão, acessível via teclado (botão nativo)
+  document.querySelectorAll(".faq-pergunta").forEach(botao => {
+    const resposta = botao.nextElementSibling;
+    botao.addEventListener("click", () => {
+      const aberto = botao.getAttribute("aria-expanded") === "true";
+      document.querySelectorAll(".faq-pergunta").forEach(b => {
+        b.setAttribute("aria-expanded", "false");
+        b.nextElementSibling.style.maxHeight = null;
+      });
+      if (!aberto) {
+        botao.setAttribute("aria-expanded", "true");
+        resposta.style.maxHeight = resposta.scrollHeight + "px";
+      }
+    });
+  });
+
+  // Entrada suave dos blocos ao rolar a página (ignorado com "reduzir movimento" ativado)
+  (function () {
+    const reduzido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduzido || !("IntersectionObserver" in window)) return;
+    const grupos = [
+      "#problema .comparativo",
+      "#solucao .fluxo",
+      "#beneficios .beneficio-grande, #beneficios .beneficio-pequeno",
+      "#funcionalidades .func-lista li, #funcionalidades .mockup-relatorio",
+      "#como-funciona .timeline-item",
+      "#confianca .confianca-grid",
+      "#cta-final-sec .cta-final-grid",
+      "#faq .faq-item"
+    ];
+    const alvos = document.querySelectorAll(grupos.join(","));
+    alvos.forEach((el, i) => {
+      el.classList.add("surge");
+      el.style.transitionDelay = (i % 5) * 70 + "ms";
+    });
+    const observador = new IntersectionObserver(
+      entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in-view");
+            observador.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -60px 0px" }
+    );
+    alvos.forEach(el => observador.observe(el));
+  })();
+</script>
+</body>
+</html>
